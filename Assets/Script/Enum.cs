@@ -1,0 +1,2 @@
+enum PlayerState
+{ReadyForSpawn,None}
