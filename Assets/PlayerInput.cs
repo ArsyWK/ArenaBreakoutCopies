@@ -62,6 +62,60 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Running"",
+                    ""type"": ""Button"",
+                    ""id"": ""22e726e5-b763-4624-8438-e7fb23b9d69f"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Move"",
+                    ""type"": ""Value"",
+                    ""id"": ""3008aded-2151-4bf7-aa6a-fea1a82b31cb"",
+                    ""expectedControlType"": ""Vector2"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""PrimaryWeaponSwap"",
+                    ""type"": ""Button"",
+                    ""id"": ""42799cc9-3f04-418c-807d-f02a66b78242"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""SecondaryWeaponSwap"",
+                    ""type"": ""Button"",
+                    ""id"": ""3aa158ab-b517-4f25-9fea-1107c0110376"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""HeavyWeaponSwap"",
+                    ""type"": ""Button"",
+                    ""id"": ""5bef23b0-36b6-41c5-971f-47249d942166"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""CameraFirstPerson"",
+                    ""type"": ""Value"",
+                    ""id"": ""e4f1d623-d524-455a-9f3a-a3e3c693e7a2"",
+                    ""expectedControlType"": ""Delta"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true
                 }
             ],
             ""bindings"": [
@@ -108,6 +162,116 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                     ""action"": ""AimDownSight"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""b4039b09-feee-42c8-bd14-ea93164f23b2"",
+                    ""path"": ""<Keyboard>/shift"",
+                    ""interactions"": ""Hold"",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Running"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""2D Vector"",
+                    ""id"": ""9d489cb1-02ba-4bd0-9111-15487b8dfa12"",
+                    ""path"": ""2DVector"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Move"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""up"",
+                    ""id"": ""6dfd40e8-ef23-44c1-bec3-7cf569d296f1"",
+                    ""path"": ""<Keyboard>/w"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""down"",
+                    ""id"": ""f18fd9d1-6bac-45ff-a5fe-523b3ed02644"",
+                    ""path"": ""<Keyboard>/s"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""left"",
+                    ""id"": ""5e831a60-3528-4820-8a5a-ceeb7b59faa0"",
+                    ""path"": ""<Keyboard>/a"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""right"",
+                    ""id"": ""e87a56bd-0b4d-4993-9422-4a69105694bf"",
+                    ""path"": ""<Keyboard>/d"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""d67a4627-9540-4b26-952d-3bbbd3b0735d"",
+                    ""path"": ""<Keyboard>/2"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""SecondaryWeaponSwap"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""9096f64b-8289-4662-9a59-a4fa812cc480"",
+                    ""path"": ""<Keyboard>/3"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""HeavyWeaponSwap"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""391db74e-5214-42b7-b300-9fd49b2baa36"",
+                    ""path"": ""<Keyboard>/1"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""PrimaryWeaponSwap"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""221c039f-d488-4fad-9766-d056337098f2"",
+                    ""path"": ""<Mouse>/delta"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""CameraFirstPerson"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -120,6 +284,12 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         m_Player_Crouch = m_Player.FindAction("Crouch", throwIfNotFound: true);
         m_Player_Prone = m_Player.FindAction("Prone", throwIfNotFound: true);
         m_Player_AimDownSight = m_Player.FindAction("AimDownSight", throwIfNotFound: true);
+        m_Player_Running = m_Player.FindAction("Running", throwIfNotFound: true);
+        m_Player_Move = m_Player.FindAction("Move", throwIfNotFound: true);
+        m_Player_PrimaryWeaponSwap = m_Player.FindAction("PrimaryWeaponSwap", throwIfNotFound: true);
+        m_Player_SecondaryWeaponSwap = m_Player.FindAction("SecondaryWeaponSwap", throwIfNotFound: true);
+        m_Player_HeavyWeaponSwap = m_Player.FindAction("HeavyWeaponSwap", throwIfNotFound: true);
+        m_Player_CameraFirstPerson = m_Player.FindAction("CameraFirstPerson", throwIfNotFound: true);
     }
 
     ~@PlayerInput()
@@ -190,6 +360,12 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Crouch;
     private readonly InputAction m_Player_Prone;
     private readonly InputAction m_Player_AimDownSight;
+    private readonly InputAction m_Player_Running;
+    private readonly InputAction m_Player_Move;
+    private readonly InputAction m_Player_PrimaryWeaponSwap;
+    private readonly InputAction m_Player_SecondaryWeaponSwap;
+    private readonly InputAction m_Player_HeavyWeaponSwap;
+    private readonly InputAction m_Player_CameraFirstPerson;
     public struct PlayerActions
     {
         private @PlayerInput m_Wrapper;
@@ -198,6 +374,12 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         public InputAction @Crouch => m_Wrapper.m_Player_Crouch;
         public InputAction @Prone => m_Wrapper.m_Player_Prone;
         public InputAction @AimDownSight => m_Wrapper.m_Player_AimDownSight;
+        public InputAction @Running => m_Wrapper.m_Player_Running;
+        public InputAction @Move => m_Wrapper.m_Player_Move;
+        public InputAction @PrimaryWeaponSwap => m_Wrapper.m_Player_PrimaryWeaponSwap;
+        public InputAction @SecondaryWeaponSwap => m_Wrapper.m_Player_SecondaryWeaponSwap;
+        public InputAction @HeavyWeaponSwap => m_Wrapper.m_Player_HeavyWeaponSwap;
+        public InputAction @CameraFirstPerson => m_Wrapper.m_Player_CameraFirstPerson;
         public InputActionMap Get() { return m_Wrapper.m_Player; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -219,6 +401,24 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
             @AimDownSight.started += instance.OnAimDownSight;
             @AimDownSight.performed += instance.OnAimDownSight;
             @AimDownSight.canceled += instance.OnAimDownSight;
+            @Running.started += instance.OnRunning;
+            @Running.performed += instance.OnRunning;
+            @Running.canceled += instance.OnRunning;
+            @Move.started += instance.OnMove;
+            @Move.performed += instance.OnMove;
+            @Move.canceled += instance.OnMove;
+            @PrimaryWeaponSwap.started += instance.OnPrimaryWeaponSwap;
+            @PrimaryWeaponSwap.performed += instance.OnPrimaryWeaponSwap;
+            @PrimaryWeaponSwap.canceled += instance.OnPrimaryWeaponSwap;
+            @SecondaryWeaponSwap.started += instance.OnSecondaryWeaponSwap;
+            @SecondaryWeaponSwap.performed += instance.OnSecondaryWeaponSwap;
+            @SecondaryWeaponSwap.canceled += instance.OnSecondaryWeaponSwap;
+            @HeavyWeaponSwap.started += instance.OnHeavyWeaponSwap;
+            @HeavyWeaponSwap.performed += instance.OnHeavyWeaponSwap;
+            @HeavyWeaponSwap.canceled += instance.OnHeavyWeaponSwap;
+            @CameraFirstPerson.started += instance.OnCameraFirstPerson;
+            @CameraFirstPerson.performed += instance.OnCameraFirstPerson;
+            @CameraFirstPerson.canceled += instance.OnCameraFirstPerson;
         }
 
         private void UnregisterCallbacks(IPlayerActions instance)
@@ -235,6 +435,24 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
             @AimDownSight.started -= instance.OnAimDownSight;
             @AimDownSight.performed -= instance.OnAimDownSight;
             @AimDownSight.canceled -= instance.OnAimDownSight;
+            @Running.started -= instance.OnRunning;
+            @Running.performed -= instance.OnRunning;
+            @Running.canceled -= instance.OnRunning;
+            @Move.started -= instance.OnMove;
+            @Move.performed -= instance.OnMove;
+            @Move.canceled -= instance.OnMove;
+            @PrimaryWeaponSwap.started -= instance.OnPrimaryWeaponSwap;
+            @PrimaryWeaponSwap.performed -= instance.OnPrimaryWeaponSwap;
+            @PrimaryWeaponSwap.canceled -= instance.OnPrimaryWeaponSwap;
+            @SecondaryWeaponSwap.started -= instance.OnSecondaryWeaponSwap;
+            @SecondaryWeaponSwap.performed -= instance.OnSecondaryWeaponSwap;
+            @SecondaryWeaponSwap.canceled -= instance.OnSecondaryWeaponSwap;
+            @HeavyWeaponSwap.started -= instance.OnHeavyWeaponSwap;
+            @HeavyWeaponSwap.performed -= instance.OnHeavyWeaponSwap;
+            @HeavyWeaponSwap.canceled -= instance.OnHeavyWeaponSwap;
+            @CameraFirstPerson.started -= instance.OnCameraFirstPerson;
+            @CameraFirstPerson.performed -= instance.OnCameraFirstPerson;
+            @CameraFirstPerson.canceled -= instance.OnCameraFirstPerson;
         }
 
         public void RemoveCallbacks(IPlayerActions instance)
@@ -258,5 +476,11 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         void OnCrouch(InputAction.CallbackContext context);
         void OnProne(InputAction.CallbackContext context);
         void OnAimDownSight(InputAction.CallbackContext context);
+        void OnRunning(InputAction.CallbackContext context);
+        void OnMove(InputAction.CallbackContext context);
+        void OnPrimaryWeaponSwap(InputAction.CallbackContext context);
+        void OnSecondaryWeaponSwap(InputAction.CallbackContext context);
+        void OnHeavyWeaponSwap(InputAction.CallbackContext context);
+        void OnCameraFirstPerson(InputAction.CallbackContext context);
     }
 }

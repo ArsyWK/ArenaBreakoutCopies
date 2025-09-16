@@ -1,0 +1,37 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.InteropServices.WindowsRuntime;
+using UnityEngine;
+
+public static class Helperutilities
+{
+    //check for missing weapon data or weapon at inventory at runtime
+    public static void FolderToListGameobject(GameObject folder, List<GameObject> inventory)
+    {
+        try
+        {
+            folder.transform.Cast<Transform>()
+            .Select(obj => obj!=null?
+            obj.transform.GetChild(0).gameObject:
+            throw new System.Exception("Error At" + MethodBase.GetCurrentMethod().Name))
+            .ToList()
+            .ForEach(T=>inventory.Add(T));
+            
+        }
+        catch (SystemException T)
+        {
+            Debug.Log(T.Message);
+            foreach (Transform item in folder.transform)
+            {
+                inventory.Add(item.gameObject);
+            }   
+         }
+    }
+
+    public static bool CheckAvailableElementList(List<GameObject> list)
+    {
+        return list.Any(item => item != null);
+    }
+}

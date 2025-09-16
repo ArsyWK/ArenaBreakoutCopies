@@ -8,7 +8,7 @@ public class Recoil : MonoBehaviour
     public GameObject Weapon;
 
 
-    Player.WeaponState WeaponState = Player.instance.currentState;
+    
 
     private void Awake()
     {
@@ -18,8 +18,8 @@ public class Recoil : MonoBehaviour
 
     public void Recoiled(Weapon weapon)
     {
-        if ((WeaponState & (Player.WeaponState.AimDownSight | Player.WeaponState.Shooting)) ==(Player.WeaponState.AimDownSight | Player.WeaponState.Shooting) ||
-        ((WeaponState & (Player.WeaponState.Shooting|Player.WeaponState.Hip)) ==(Player.WeaponState.Shooting|Player.WeaponState.Hip))) 
+        if ((Player.instance.currentState & (Player.WeaponState.AimDownSight | Player.WeaponState.Shooting)) ==(Player.WeaponState.AimDownSight | Player.WeaponState.Shooting) ||
+        ((Player.instance.currentState & (Player.WeaponState.Shooting|Player.WeaponState.Hip)) ==(Player.WeaponState.Shooting|Player.WeaponState.Hip))) 
         { 
             //recoil
         }
