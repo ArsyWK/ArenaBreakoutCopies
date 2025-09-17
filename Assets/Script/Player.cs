@@ -5,6 +5,9 @@ using System.Collections.Generic;
 using System;
 using UnityEngine.SocialPlatforms;
 using System.Collections;
+using Unity.Mathematics;
+using Unity.VisualScripting;
+
 
 
 public class Player : MonoBehaviour
@@ -28,8 +31,8 @@ public class Player : MonoBehaviour
     public static Player instance;
 
     private Vector2 walkValue;
-    [SerializeField] private float walkSpeed;
-    [SerializeField] private float runningSpeed;
+    [SerializeField] private float walkSpeed =5f;
+    [SerializeField] private float runningSpeed=8f;
 
     private Vector3 BackupPos;
     private Quaternion BackupRot;
@@ -54,24 +57,37 @@ public class Player : MonoBehaviour
     public  Vector2 Mval;
     public Camera cam;
     private PlayerInput _control;
-    
-
+    public float accel;
+    public float deaccel;
+    bool isMoving;
+    public CharacterController controller;
+    public  float moves;
+    public float RotationSpeed;
+    public float ThresholdXMval;
+    public float ThresholdYMval;
+    [SerializeField]private float speedValue ;
 
     //---------------------
 
     private void Awake()
     {
         if (instance == null) instance = this; else Destroy(instance);
-        
+        // deaccel =accel<=0?accel=0:accel-=2;
+        controller = GetComponent<CharacterController>();
         _control = new PlayerInput();
 
-         _control.Player.CameraFirstPerson.performed += ctx =>
-        {
-            Mval = ctx.ReadValue<Vector2>();
+        _control.Player.CameraFirstPerson.performed += ctx =>
+       {
+           Mval = ctx.ReadValue<Vector2>();
 
-        };
+       };
+        //  _control.Player.CameraFirstPerson.canceled += ctx =>  //For cam Deaccel
+        // {
+        //     Mval = ctx.ReadValue<Vector2>();
 
-        
+        // };
+
+
         _control.Player.PrimaryWeaponSwap.performed += ctx =>
             {
                 EquipPrimary = EquipPrimary == true ? false : true;
@@ -100,7 +116,12 @@ public class Player : MonoBehaviour
             };
         _control.Player.Move.performed += ctx =>
             {
+                isMoving = true;
                 walkValue = ctx.ReadValue<Vector2>();
+            };
+        _control.Player.Move.canceled += ctx =>
+            {
+                isMoving = false;
             };
         _control.Player.AimDownSight.performed += ctx =>
         {
@@ -165,7 +186,10 @@ public class Player : MonoBehaviour
     }
     private void Update()
     {
+        if (Math.Abs(Mval.x) < ThresholdXMval) Mval.x = 0;
+        if (Math.Abs(Mval.y) < ThresholdYMval) Mval.y = 0;
         
+        speedValue = (currentState & WeaponState.Running) != 0 ? runningSpeed : walkSpeed;
     }
 
 
@@ -235,23 +259,34 @@ public class Player : MonoBehaviour
             //     ActivateWeapon(Inventory);
                
             // }
+            Looking();
             MovementHandler();
-            looking();
             yield return null;
         }
         
     }
     private void MovementHandler()
     {
-        float speedValue = (currentState & WeaponState.Running) != 0 ? runningSpeed : walkSpeed;
+       
+        moves += (isMoving==true?accel:-deaccel)*Time.deltaTime;
+        moves =  Mathf.Clamp01(moves);
+        
         UnityEngine.Vector3 move = new UnityEngine.Vector3(walkValue.x, 0, walkValue.y);
-        UnityEngine.Vector3 local = transform.TransformDirection(move);
-        // this.transform.Translate(move * speedValue * Time.deltaTime);
+         UnityEngine.Vector3 local = transform.TransformDirection(move);
+         Vector3 velocity = local*(moves * speedValue);
+         Debug.LogError(velocity);
+        controller.Move(velocity*Time.deltaTime);
+    }
+    void Looking()
+
+    {
+        Vector3 EulerCam = CameraPov.instance.transform.rotation.eulerAngles;
+        Quaternion CameraYaw = Quaternion.Euler(0, EulerCam.y, 0);
+         transform.rotation = 
+        Quaternion.Slerp(transform.rotation,CameraYaw,Time.deltaTime);
+        // transform.rotation = Quaternion.RotateTowards(transform.rotation, CameraYaw, RotationSpeed * Time.deltaTime);
         
     }
 
-    private void looking()
-    {
-        transform.rotation = CameraPov.instance.transform.rotation;
-    }
+   
 }
