@@ -1788,6 +1788,7 @@ GameObject:
   m_Component:
   - component: {fileID: 441672895}
   - component: {fileID: 441672896}
+  - component: {fileID: 441672898}
   - component: {fileID: 441672897}
   m_Layer: 0
   m_Name: Player
@@ -1805,10 +1806,11 @@ Transform:
   m_GameObject: {fileID: 441672894}
   serializedVersion: 2
   m_LocalRotation: {x: -0.013070216, y: -0.7078471, z: 0.013038426, w: 0.7061245}
-  m_LocalPosition: {x: -3.68, y: 2.92, z: -59.43}
+  m_LocalPosition: {x: -3.68, y: 2.92, z: -60.45}
   m_LocalScale: {x: 11.136567, y: 11.136567, z: 11.136567}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 821982096}
   - {fileID: 1739609378}
   - {fileID: 1846882818}
   m_Father: {fileID: 0}
@@ -1826,35 +1828,44 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   inventoryFolder: {fileID: 1846882817}
-  Inventory: []
+  Inventory:
+  - {fileID: 613000619}
   currentState: 16
-  walkSpeed: 10
-  runningSpeed: 15
+  ArmR: {fileID: 0}
+  armRConstraint: {fileID: 0}
+  ArmL: {fileID: 0}
+  armLConstraint: {fileID: 0}
+  walkValue: {x: 0, y: 0}
+  moves: 0
+  isMoving: 0
+  walkSpeed: 18
+  runningSpeed: 28
+  speedValue: 0
   ArmedPrimary: 0
   ArmedSecondary: 0
   ArmedHeavy: 0
   EquipPrimary: 1
   EquipSecondary: 1
   EquipHeavy: 1
+  BackupPos: {x: 0, y: 0, z: 0}
+  BackupRot: {x: 0, y: 0, z: 0, w: 0}
   Primary: {fileID: 0}
   Secondary: {fileID: 0}
   Heavy: {fileID: 0}
-  ArmR: {fileID: 0}
-  armRConstraint: {fileID: 0}
-  ArmL: {fileID: 0}
-  armLConstraint: {fileID: 0}
-  Mval: {x: 0, y: 0}
+  controller: {fileID: 441672897}
   cam: {fileID: 821982099}
   accel: 4
   deaccel: 2
-  controller: {fileID: 0}
-  moves: 0
+  DeacellBool: 0
+  Mval: {x: 0, y: 0}
   RotationSpeed: 0.5
   ThresholdXMval: 0
   ThresholdYMval: 0
-  speedValue: 0
-  DeacellBool: 0
+  TempX: 0
+  TempY: 0
   Smooth: 4
+  TempXPitch: 0
+  TempYPitch: 0
 --- !u!143 &441672897
 CharacterController:
   m_ObjectHideFlags: 0
@@ -1880,6 +1891,25 @@ CharacterController:
   m_SkinWidth: 0.0001
   m_MinMoveDistance: 0
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &441672898
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 441672894}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f72ebc83e3c4ab4fa050741217ce056, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cam: {fileID: 441672894}
+  SmoothVal: 14
+  Xsensivity: 3.36
+  Ysensivity: 2.94
+  Threshold: 2
+  Offset: {x: 0, y: 0, z: 0}
+  Look: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &451217066
 GameObject:
   m_ObjectHideFlags: 0
@@ -2421,7 +2451,7 @@ Transform:
   m_GameObject: {fileID: 562059782}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0.382, y: 1.2, z: 1.184}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3554,12 +3584,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 821982095}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.7079679, z: -0, w: 0.7062447}
-  m_LocalPosition: {x: -3.7658477, y: 10.11, z: -59.372124}
-  m_LocalScale: {x: 1.924167, y: 1.924167, z: 1.924167}
+  m_LocalRotation: {x: -0.000000015832482, y: -0.00000017881392, z: -0.01846161, w: 0.9998296}
+  m_LocalPosition: {x: 0.02904654, y: 0.6449881, z: 0.0076959236}
+  m_LocalScale: {x: 0.17277917, y: 0.17277917, z: 0.17277917}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 441672895}
   m_LocalEulerAnglesHint: {x: 0, y: -90.14, z: 0}
 --- !u!114 &821982097
 MonoBehaviour:
@@ -3673,15 +3703,17 @@ MonoBehaviour:
   m_GameObject: {fileID: 821982095}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6f72ebc83e3c4ab4fa050741217ce056, type: 3}
+  m_Script: {fileID: 11500000, guid: 6401d670fcf23c247989e8e9ba7b6e7b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   cam: {fileID: 821982099}
-  SmoothVal: 4
+  currentRotation: {x: 0, y: 0}
+  SmoothVal: 14
   Xsensivity: 3.36
-  Ysensivity: 2.89
-  Threshold: 2
-  Offset: {x: 0, y: 6.03, z: 0.34}
+  Ysensivity: 2.94
+  Threshold: 0
+  Offset: {x: 0, y: 0, z: 0}
+  Look: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &826532624
 GameObject:
   m_ObjectHideFlags: 0
@@ -10864,9 +10896,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5715607412632150240}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.70710695, y: 0.000000005587935, z: -0.000000009458744, w: 0.70710665}
-  m_LocalPosition: {x: 4.809, y: 5.085, z: -1.922}
-  m_LocalScale: {x: 100, y: 100.00004, z: 100.00002}
+  m_LocalRotation: {x: -0.70710707, y: -0.000000008381902, z: -0.00000007543712, w: 0.70710665}
+  m_LocalPosition: {x: 4.809002, y: 5.0849996, z: -1.9219992}
+  m_LocalScale: {x: 100, y: 100, z: 100}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 613000620}
@@ -13373,7 +13405,6 @@ SceneRoots:
   - {fileID: 410087041}
   - {fileID: 832575519}
   - {fileID: 441672895}
-  - {fileID: 821982096}
   - {fileID: 826532628}
   - {fileID: 4834661}
   - {fileID: 146705732}

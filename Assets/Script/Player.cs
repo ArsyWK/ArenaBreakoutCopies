@@ -31,46 +31,71 @@ public class Player : MonoBehaviour
     public WeaponState currentState = WeaponState.Shooting | WeaponState.Reload | WeaponState.AimDownSight | WeaponState.Holster | WeaponState.Hip | WeaponState.Running;
     public static Player instance;
 
-    private Vector2 walkValue;
-    [SerializeField] private float walkSpeed =5f;
-    [SerializeField] private float runningSpeed=8f;
 
-    private Vector3 BackupPos;
-    private Quaternion BackupRot;
+        [Header("Player's Limb")]
+        public GameObject ArmR;
+        public GameObject armRConstraint;
+        public GameObject ArmL;
+        public GameObject armLConstraint;
+
+        [Space(10)]
+        [Header("Player Walk")]
+        [SerializeField] private Vector2 walkValue;
+        public float moves;
+        [SerializeField] private bool isMoving;
+        [SerializeField] private float walkSpeed = 5f;
+        [SerializeField] private float runningSpeed = 8f;
+        [SerializeField] private float speedValue;
+
+    
+
+        [Header("Weapon Related")]
+        private int IndexWeaponList = 0;
+        public bool ArmedPrimary ;
+        public bool ArmedSecondary ;
+        public bool ArmedHeavy ;
+        public bool EquipPrimary ;
+        public bool EquipSecondary ;
+        public bool EquipHeavy ;
+        [SerializeField]private Vector3 BackupPos;
+        [SerializeField]private Quaternion BackupRot;
+        [SerializeField] private Weapon Primary;
+        [SerializeField]private Weapon Secondary;
+        [SerializeField]private Weapon Heavy;
+
+
+    
+        [Header("Player's Control")]
+        public CharacterController controller;
+        [SerializeField]private PlayerInput _control;
 
 
 
-    private int IndexWeaponList = 0;
-    public bool ArmedPrimary ;
-    public bool ArmedSecondary ;
-    public bool ArmedHeavy ;
-    public bool EquipPrimary ;
-    public bool EquipSecondary ;
-    public bool EquipHeavy ;
+        [Header("Camera")]
+        public Camera cam;
+        public float accel;
+        public float deaccel;
+        public bool DeacellBool;
 
-    [SerializeField]private Weapon Primary;
-    [SerializeField]private Weapon Secondary;
-    [SerializeField]private Weapon Heavy;
-    public GameObject ArmR;
-    public GameObject armRConstraint;
-    public GameObject ArmL;
-    public GameObject armLConstraint;
-    public  Vector2 Mval;
-    public Camera cam;
-    private PlayerInput _control;
-    public float accel;
-    public float deaccel;
-    bool isMoving;
-    public CharacterController controller;
-    public  float moves;
-    public float RotationSpeed;
-    public float ThresholdXMval;
-    public float ThresholdYMval;
-    [SerializeField]private float speedValue ;
-    public bool DeacellBool;
-    float TempX ;
-    float TempY ;
-    public float Smooth;
+
+
+        [Header("Mouse Related")]
+    public Vector2 Mval;
+    [SerializeField]private float RotationSpeed;
+    [SerializeField]private float ThresholdXMval;
+    [SerializeField]private float ThresholdYMval;
+    [SerializeField]private float TempX ;
+    [SerializeField]private float TempY ;
+    [SerializeField]private float Smooth;
+      [SerializeField]private float TempXPitch ;
+    [SerializeField]private float TempYPitch ;
+        
+    
+    
+    
+    
+    
+    
 
     //---------------------
 
@@ -112,7 +137,7 @@ public class Player : MonoBehaviour
 
         _control.Player.Shooting.performed += ctx =>
             {
-                // Debug.Log("fire");
+                 Debug.Log("fire");
                 Shoot.instance.Shooting();
             };
         _control.Player.Shooting.canceled += ctx =>
@@ -152,19 +177,26 @@ public class Player : MonoBehaviour
         disableState(WeaponState.AimDownSight);
 
     }
-    private void OnEnable() {
+    
+
+    private void OnEnable()
+    {
         _control.Enable();
     }
     void OnDisable()
     {
         _control.Disable();
     }
+    
+
     private void Start()
     {
-         TempY = CameraPov.instance.Ysensivity;
+        TempY = CameraPov.instance.Ysensivity;
         TempX = CameraPov.instance.Xsensivity;
+        TempYPitch = PitchLooking.instance.Ysensivity;
+        TempXPitch = PitchLooking.instance.Xsensivity;
         Helperutilities.FolderToListGameobject(inventoryFolder, Inventory);
-        
+
         // try
         // {
         //     if (Helperutilities.CheckAvailableElementList(Inventory))
@@ -172,8 +204,8 @@ public class Player : MonoBehaviour
         //         Primary = Inventory[0].GetComponent<Weapon>(); Primary.transform.parent.gameObject.SetActive(false);
         //         Secondary = Inventory[1].GetComponent<Weapon>(); Secondary.transform.parent.gameObject.SetActive(false);
         //         Heavy = Inventory[2].GetComponent<Weapon>(); Heavy.transform.parent.gameObject.SetActive(false);
-                
-                
+
+
         //     }
         // }
         // catch
@@ -186,7 +218,7 @@ public class Player : MonoBehaviour
         //         ArmedPrimary=true;
         //         ArmedSecondary = true;
         //         ArmedHeavy = true;
-                
+
         //     }
         // }
         StartCoroutine(PlayerBehaviourController());
@@ -194,17 +226,22 @@ public class Player : MonoBehaviour
     }
     private void Update()
     {
-        
+
 
         if (DeacellBool == true)
         {
             CameraPov.instance.Xsensivity = 0;
             CameraPov.instance.Ysensivity = 0;
+            PitchLooking.instance.Xsensivity = 0;
+            PitchLooking.instance.Ysensivity = 0;
+
         }
         else
-        { 
+        {
             CameraPov.instance.Xsensivity = TempX;
             CameraPov.instance.Ysensivity = TempY;
+            PitchLooking.instance.Xsensivity = TempXPitch;
+            PitchLooking.instance.Ysensivity = TempYPitch;
         }
         
         speedValue = (currentState & WeaponState.Running) != 0 ? runningSpeed : walkSpeed;
@@ -252,8 +289,8 @@ public class Player : MonoBehaviour
                 bool temp = weaponPosRotinfo != null ? true : false;
                 if (temp)
                 {
-                    Weapon.transform.localPosition = weaponPosRotinfo.transform.position;
-                    Weapon.transform.localRotation = weaponPosRotinfo.transform.rotation;
+                    Weapon.transform.position    = weaponPosRotinfo.transform.position;
+                    Weapon.transform.rotation = weaponPosRotinfo.transform.rotation;
                 }
                 else
                 {
@@ -277,7 +314,7 @@ public class Player : MonoBehaviour
             //     ActivateWeapon(Inventory);
                
             // }
-            Looking();
+            
             MovementHandler();
             yield return null;
         }

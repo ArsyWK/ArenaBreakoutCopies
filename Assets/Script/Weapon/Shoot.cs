@@ -31,6 +31,7 @@ public class Shoot : MonoBehaviour
             if (FireRay(out RaycastHit hitinfo) == true)
             {
                 Debug.Log("collide with" + hitinfo.collider.name);
+                Debug.DrawLine(muzzleFlash.transform.position, -muzzleFlash.transform.up * maxRayDistance,Color.green,1f);
                 Player.instance.enableState(Player.WeaponState.Shooting);
                 
             }

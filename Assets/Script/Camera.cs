@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class CameraPov : MonoBehaviour
 {
-    public Camera cam;
+    public GameObject cam;
     private Vector2 Mval;
     private Vector2 currentRotation;
     [SerializeField] private float SmoothVal;
@@ -14,6 +14,7 @@ public class CameraPov : MonoBehaviour
     public static CameraPov instance;
     public float Threshold;
     public Vector3 Offset;
+    public Quaternion Look;
 
     private void Awake()
     {
@@ -29,25 +30,22 @@ public class CameraPov : MonoBehaviour
         // Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
-    private void Update()
-    {
-        copyMovement();
+   private void Update()
+{
+    Mval = Player.instance.Mval;
 
-        Mval = Player.instance.Mval;
+    // Only Yaw (around Y axis)
+    currentRotation.y += (Mval.x * Xsensivity) * Time.deltaTime;
 
+    Quaternion yawRot = Quaternion.Euler(0f, currentRotation.y, 0f);
 
-        currentRotation.x += (-Mval.y * Ysensivity) * Time.deltaTime;
-        currentRotation.y += (Mval.x * Xsensivity) * Time.deltaTime;
+    transform.localRotation = Quaternion.Lerp(
+        transform.localRotation,
+        yawRot,
+        SmoothVal * Time.deltaTime
+    );
+}
 
-        currentRotation.x = math.clamp(currentRotation.x, -80f, 80f);
-        var Look = Quaternion.Euler(currentRotation);
-        cam.transform.localRotation = Quaternion.Lerp(cam.transform.localRotation, Look, SmoothVal * Time.deltaTime);
-        Debug.Log(currentRotation.x + "X Rot");
-        Debug.Log(currentRotation.y + "Y Rot");
-        Debug.Log(Mval + "Y Rot");
-
-
-    }
     void copyMovement()
     {
         transform.position = Player.instance.transform.position + Offset;
