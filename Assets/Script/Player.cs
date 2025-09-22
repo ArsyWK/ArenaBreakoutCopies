@@ -80,17 +80,17 @@ public class Player : MonoBehaviour
 
 
         [Header("Mouse Related")]
-    public Vector2 Mval;
-    [SerializeField]private float RotationSpeed;
-    [SerializeField]private float ThresholdXMval;
-    [SerializeField]private float ThresholdYMval;
-    [SerializeField]private float TempX ;
-    [SerializeField]private float TempY ;
-    [SerializeField]private float Smooth;
-      [SerializeField]private float TempXPitch ;
-    [SerializeField]private float TempYPitch ;
+        public Vector2 Mval;
+        [SerializeField]private float RotationSpeed;
+        [SerializeField]private float ThresholdXMval;
+        [SerializeField]private float ThresholdYMval;
+        [SerializeField]private float TempX ;
+        [SerializeField]private float TempY ;
+        [SerializeField]private float Smooth;
+        [SerializeField]private float TempXPitch ;
+        [SerializeField]private float TempYPitch ;
+            
         
-    
     
     
     
@@ -103,7 +103,6 @@ public class Player : MonoBehaviour
     {
         if (instance == null) instance = this; else Destroy(instance);
 
-        // deaccel =accel<=0?accel=0:accel-=2;
         controller = GetComponent<CharacterController>();
         _control = new PlayerInput();
 
@@ -111,29 +110,26 @@ public class Player : MonoBehaviour
        {
            DeacellBool = false;
            Mval = ctx.ReadValue<Vector2>();
-
        };
         _control.Player.CameraFirstPerson.canceled += ctx =>  //For cam Deaccel
        {
            DeacellBool = true;
        };
+        _control.Player.PrimaryWeaponSwap.performed += ctx =>
+            {
+                EquipPrimary = EquipPrimary == true ? false : true;
 
+            };
+        _control.Player.SecondaryWeaponSwap.performed += ctx =>
+            {
+                EquipSecondary = EquipSecondary == true ? false : true;
 
-        // _control.Player.PrimaryWeaponSwap.performed += ctx =>
-        //     {
-        //         EquipPrimary = EquipPrimary == true ? false : true;
+            };
+        _control.Player.HeavyWeaponSwap.performed += ctx =>
+            {
+                EquipHeavy = EquipHeavy == true ? false : true;
 
-        //     };
-        // _control.Player.SecondaryWeaponSwap.performed += ctx =>
-        //     {
-        //         EquipSecondary = EquipSecondary == true ? false : true;
-
-        //     };
-        // _control.Player.HeavyWeaponSwap.performed += ctx =>
-        //     {
-        //         EquipHeavy = EquipHeavy == true ? false : true;
-
-        //     };
+            };
 
         _control.Player.Shooting.performed += ctx =>
             {
@@ -197,36 +193,36 @@ public class Player : MonoBehaviour
         TempXPitch = PitchLooking.instance.Xsensivity;
         Helperutilities.FolderToListGameobject(inventoryFolder, Inventory);
 
-        // try
-        // {
-        //     if (Helperutilities.CheckAvailableElementList(Inventory))
-        //     {
-        //         Primary = Inventory[0].GetComponent<Weapon>(); Primary.transform.parent.gameObject.SetActive(false);
-        //         Secondary = Inventory[1].GetComponent<Weapon>(); Secondary.transform.parent.gameObject.SetActive(false);
-        //         Heavy = Inventory[2].GetComponent<Weapon>(); Heavy.transform.parent.gameObject.SetActive(false);
+        try
+        {
+            if (Helperutilities.CheckAvailableElementList(Inventory))
+            {
+                Primary = Inventory[0].GetComponent<Weapon>(); Primary.transform.parent.gameObject.SetActive(false);
+                Secondary = Inventory[1].GetComponent<Weapon>(); Secondary.transform.parent.gameObject.SetActive(false);
+                Heavy = Inventory[2].GetComponent<Weapon>(); Heavy.transform.parent.gameObject.SetActive(false);
 
 
-        //     }
-        // }
-        // catch
-        // {
-        //     if (Helperutilities.CheckAvailableElementList(Inventory))
-        //     {
-        //         Primary = Inventory.Select(obj => obj.GetComponent<Weapon>()).FirstOrDefault(w => w.index == 0); Primary.transform.parent.gameObject.SetActive(false);
-        //         Secondary = Inventory.Select(obj => obj.GetComponent<Weapon>()).FirstOrDefault(w => w.index == 1); Secondary.transform.parent.gameObject.SetActive(false);
-        //         Heavy = Inventory.Select(obj => obj.GetComponent<Weapon>()).FirstOrDefault(w => w.index == 2); Heavy.transform.parent.gameObject.SetActive(false);
-        //         ArmedPrimary=true;
-        //         ArmedSecondary = true;
-        //         ArmedHeavy = true;
+            }
+        }
+        catch
+        {
+            if (Helperutilities.CheckAvailableElementList(Inventory))
+            {
+                Primary = Inventory.Select(obj => obj.GetComponent<Weapon>()).FirstOrDefault(w => w.index == 0); Primary.transform.parent.gameObject.SetActive(false);
+                Secondary = Inventory.Select(obj => obj.GetComponent<Weapon>()).FirstOrDefault(w => w.index == 1); Secondary.transform.parent.gameObject.SetActive(false);
+                Heavy = Inventory.Select(obj => obj.GetComponent<Weapon>()).FirstOrDefault(w => w.index == 2); Heavy.transform.parent.gameObject.SetActive(false);
+                ArmedPrimary=true;
+                ArmedSecondary = true;
+                ArmedHeavy = true;
 
-        //     }
-        // }
+            }
+        }
         StartCoroutine(PlayerBehaviourController());
 
     }
     private void Update()
     {
-
+    
 
         if (DeacellBool == true)
         {
@@ -267,29 +263,27 @@ public class Player : MonoBehaviour
     {
         return (currentState & flag) != 0;
     }
-    // private void ActivateWeapon(List<GameObject> WeaponList)
-    // {
-
-    //     ArmedPrimary=WeaponList[0]!=null?true:false;
-    //     ArmedSecondary = WeaponList[1]!=null?true:false;
-    //     ArmedHeavy = WeaponList[2]!=null?true:false;
-
-    //     WeaponList[0].gameObject.SetActive((ArmedPrimary==true && EquipPrimary==true) ? true : false);
-    //     WeaponList[1].gameObject.SetActive((ArmedSecondary==true && EquipSecondary==true) ? true : false);
-    //     WeaponList[2].gameObject.SetActive((ArmedHeavy==true && EquipHeavy==true) ? true : false);
-    // }
+    private void ActivateWeapon(List<GameObject> WeaponList)
+    {
+        WeaponList[0].transform.parent.gameObject.SetActive(ArmedPrimary&&EquipPrimary);
+        WeaponList[1].transform.parent.gameObject.SetActive(ArmedSecondary&&EquipSecondary);
+        WeaponList[2].transform.parent.gameObject.SetActive(ArmedHeavy&&EquipHeavy);
+    }
     private bool ArmingWeapon(List<GameObject> WeaponList)
     {
+        ArmedPrimary=WeaponList[0]!=null?true:false;
+        ArmedSecondary = WeaponList[1]!=null?true:false;
+        ArmedHeavy = WeaponList[2]!=null?true:false;
         if (WeaponList != null)
         {
-            
+
             foreach (GameObject Weapon in WeaponList)
             {
                 GameObject weaponPosRotinfo = Weapon.transform.Find("WeaponPosRot").gameObject;
                 bool temp = weaponPosRotinfo != null ? true : false;
                 if (temp)
                 {
-                    Weapon.transform.position    = weaponPosRotinfo.transform.position;
+                    Weapon.transform.position = weaponPosRotinfo.transform.position;
                     Weapon.transform.rotation = weaponPosRotinfo.transform.rotation;
                 }
                 else
@@ -308,12 +302,12 @@ public class Player : MonoBehaviour
         ArmingWeapon(Inventory);
         while (true)
         {
-            // if (Helperutilities.CheckAvailableElementList(Inventory))
-            // {
+            if (Helperutilities.CheckAvailableElementList(Inventory))
+            {
 
-            //     ActivateWeapon(Inventory);
+                ActivateWeapon(Inventory);
                
-            // }
+            }
             
             MovementHandler();
             yield return null;
@@ -331,16 +325,6 @@ public class Player : MonoBehaviour
          Vector3 velocity = local*(moves * speedValue);
          Debug.LogError(velocity);
         controller.Move(velocity*Time.deltaTime);
-    }
-    void Looking()
-
-    {
-        Vector3 EulerCam = CameraPov.instance.transform.rotation.eulerAngles;
-        Quaternion CameraYaw = Quaternion.Euler(0, EulerCam.y, 0);
-         transform.rotation = 
-        Quaternion.Lerp(transform.rotation,CameraYaw,Smooth*Time.deltaTime);
-        // transform.rotation = Quaternion.RotateTowards(transform.rotation, CameraYaw, RotationSpeed * Time.deltaTime);
-        
     }
 
    

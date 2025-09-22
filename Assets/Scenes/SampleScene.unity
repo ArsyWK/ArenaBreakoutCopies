@@ -1828,8 +1828,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   inventoryFolder: {fileID: 1846882817}
-  Inventory:
-  - {fileID: 613000619}
+  Inventory: []
   currentState: 16
   ArmR: {fileID: 0}
   armRConstraint: {fileID: 0}
@@ -1844,9 +1843,9 @@ MonoBehaviour:
   ArmedPrimary: 0
   ArmedSecondary: 0
   ArmedHeavy: 0
-  EquipPrimary: 1
-  EquipSecondary: 1
-  EquipHeavy: 1
+  EquipPrimary: 0
+  EquipSecondary: 0
+  EquipHeavy: 0
   BackupPos: {x: 0, y: 0, z: 0}
   BackupRot: {x: 0, y: 0, z: 0, w: 0}
   Primary: {fileID: 0}
@@ -2451,7 +2450,7 @@ Transform:
   m_GameObject: {fileID: 562059782}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.382, y: 1.2, z: 1.184}
+  m_LocalPosition: {x: -0.048, y: -0.046, z: -0.709}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7656,7 +7655,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1813508481
 Transform:
   m_ObjectHideFlags: 0
@@ -7895,7 +7894,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1836193326
 Transform:
   m_ObjectHideFlags: 0
