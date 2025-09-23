@@ -18,6 +18,7 @@ public class PitchLooking : MonoBehaviour
     public float Threshold;
     public Quaternion Offset;
     public Vector3 PosOffset;
+    public float AdsSpeed;
     Vector3 temp ;
 
     private void Awake()
@@ -60,13 +61,14 @@ public class PitchLooking : MonoBehaviour
             ADsing = true;
             transform.localPosition = new Vector3(0.1179f, 0.6118f, 0.0039f);
             transform.GetComponent<Camera>().fieldOfView = 30f;
-            Vector3.Slerp(transform.position,new Vector3(0.1179f, 0.6118f, 0.0039f),Time.deltaTime*0.2f);
+            Vector3.Lerp(transform.position,new Vector3(0.1179f, 0.6118f, 0.0039f),Time.deltaTime*AdsSpeed);
         }
         else
         {
             ADsing = false;
             transform.GetComponent<Camera>().fieldOfView = 76f;
             transform.localPosition = temp;
+            Vector3.Slerp(transform.position,temp,1);
         }
         
     }

@@ -1,6 +1,7 @@
 using UnityEngine;
 using DG.Tweening;
 using System.Runtime.InteropServices;
+using Unity.VisualScripting;
 public class Shoot : MonoBehaviour
 {
     
@@ -8,9 +9,23 @@ public class Shoot : MonoBehaviour
     public static Shoot instance;
     [SerializeField]private float maxRayDistance;
     [SerializeField]private LayerMask Mask;
-    public Transform HipWeaponLocation;
-    public Transform HipCamLocation;
+    public Vector3 star;
+    public float End;
 
+    LineRenderer Line;
+
+    void Start()
+    {
+        Line = transform.AddComponent<LineRenderer>();
+        Line.startWidth = 0.5f;
+        Line.endWidth = 0.5f;
+        Line.material = new Material(Shader.Find("Sprites/Default"));
+        Line.startColor = Color.red;
+        Line.endColor = Color.red;
+
+
+
+    }
 
     private void Awake()
     {
@@ -20,6 +35,12 @@ public class Shoot : MonoBehaviour
     {
         Debug.DrawRay(muzzleFlash.transform.position, -muzzleFlash.transform.up * maxRayDistance,Color.green,0.1f);
         var isTrue = Physics.Raycast(muzzleFlash.transform.position, -muzzleFlash.transform.up, out hit, maxRayDistance, Mask);
+        Line.useWorldSpace = true;
+
+    Line.SetPosition(0, muzzleFlash.transform.position);
+    Line.SetPosition(1, muzzleFlash.transform.position - muzzleFlash.transform.up * maxRayDistance);
+
+
         Debug.Log(isTrue+"AsShootBool");
         return isTrue;
     }
