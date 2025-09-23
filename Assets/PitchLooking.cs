@@ -9,12 +9,14 @@ public class PitchLooking : MonoBehaviour
     private Vector2 Mval;
     public Vector2 currentRotation;
     [SerializeField] private float SmoothVal;
+    public GameObject Arm;
+    public GameObject Inventory;
     public float Xsensivity;
     public float Ysensivity;
     public static PitchLooking instance;
     public float Threshold;
-    public Vector3 Offset;
-    public Quaternion Look;
+    public Quaternion Offset;
+    public Vector3 PosOffset;
 
     private void Awake()
     {
@@ -33,9 +35,10 @@ public class PitchLooking : MonoBehaviour
    private void Update()
 {
     Mval = Player.instance.Mval;
+        copyMovement();
 
     // Only Pitch (around X axis)
-    currentRotation.x += (-Mval.y * Ysensivity) * Time.deltaTime;
+        currentRotation.x += (-Mval.y * Ysensivity) * Time.deltaTime;
     currentRotation.x = math.clamp(currentRotation.x, -80f, 80f);
 
     Quaternion pitchRot = Quaternion.Euler(currentRotation.x, 0f, 0f);
@@ -50,6 +53,9 @@ public class PitchLooking : MonoBehaviour
 
     void copyMovement()
     {
-        transform.position = Player.instance.transform.position + Offset;
+        Arm.transform.localRotation = transform.localRotation;
+        Inventory.transform.localPosition += Arm.transform.localPosition + (PosOffset);
+        Inventory.transform.localRotation=Arm.transform.localRotation;
+        
     }
 }

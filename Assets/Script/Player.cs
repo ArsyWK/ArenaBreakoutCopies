@@ -283,13 +283,11 @@ public class Player : MonoBehaviour
                 bool temp = weaponPosRotinfo != null ? true : false;
                 if (temp)
                 {
-                    Weapon.transform.position = weaponPosRotinfo.transform.position;
-                    Weapon.transform.rotation = weaponPosRotinfo.transform.rotation;
+                    Weapon.transform.localPosition += BackupPos;
+                    Weapon.transform.localRotation =BackupRot;
                 }
                 else
                 {
-                    Weapon.transform.localPosition = BackupPos;
-                    Weapon.transform.localRotation = BackupRot;
                     Debug.Log("Activate Weapon Error!!");
                 }
             }
@@ -299,9 +297,10 @@ public class Player : MonoBehaviour
     }
     IEnumerator PlayerBehaviourController()
     {
-        ArmingWeapon(Inventory);
+       
         while (true)
         {
+             ArmingWeapon(Inventory);
             if (Helperutilities.CheckAvailableElementList(Inventory))
             {
 
