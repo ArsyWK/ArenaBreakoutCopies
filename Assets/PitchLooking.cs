@@ -29,7 +29,7 @@ public class PitchLooking : MonoBehaviour
     {
 
 
-        // Cursor.lockState = CursorLockMode.Locked;
+        Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }   
    private void Update()
@@ -54,8 +54,8 @@ public class PitchLooking : MonoBehaviour
     void copyMovement()
     {
         Arm.transform.localRotation = transform.localRotation;
-        Inventory.transform.localPosition += Arm.transform.localPosition + (PosOffset);
-        Inventory.transform.localRotation=Arm.transform.localRotation;
+        // Inventory.transform.localPosition += Arm.transform.localPosition + (PosOffset);
+        // Inventory.transform.localRotation=Arm.transform.localRotation;
         
     }
 }
