@@ -152,11 +152,11 @@ public class Player : MonoBehaviour
             };
         _control.Player.AimDownSight.performed += ctx =>
         {
-            Ads.instance.AimDownSight();
+            PitchLooking.instance.Ads();
         };
         _control.Player.AimDownSight.canceled += ctx =>
         {
-            Ads.instance.AimDownSight();
+            PitchLooking.instance.Ads();
         };
         _control.Player.Running.performed += ctx =>
         {
