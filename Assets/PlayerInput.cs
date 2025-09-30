@@ -116,6 +116,15 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""Vault"",
+                    ""type"": ""Button"",
+                    ""id"": ""3d0c4b2e-8c02-4334-abe7-1ebd2e6b4089"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -272,6 +281,17 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                     ""action"": ""CameraFirstPerson"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""4b67ebfb-fc86-45a3-8870-a7a6aa9d183d"",
+                    ""path"": ""<Keyboard>/space"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Vault"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -290,6 +310,7 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         m_Player_SecondaryWeaponSwap = m_Player.FindAction("SecondaryWeaponSwap", throwIfNotFound: true);
         m_Player_HeavyWeaponSwap = m_Player.FindAction("HeavyWeaponSwap", throwIfNotFound: true);
         m_Player_CameraFirstPerson = m_Player.FindAction("CameraFirstPerson", throwIfNotFound: true);
+        m_Player_Vault = m_Player.FindAction("Vault", throwIfNotFound: true);
     }
 
     ~@PlayerInput()
@@ -366,6 +387,7 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_SecondaryWeaponSwap;
     private readonly InputAction m_Player_HeavyWeaponSwap;
     private readonly InputAction m_Player_CameraFirstPerson;
+    private readonly InputAction m_Player_Vault;
     public struct PlayerActions
     {
         private @PlayerInput m_Wrapper;
@@ -380,6 +402,7 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         public InputAction @SecondaryWeaponSwap => m_Wrapper.m_Player_SecondaryWeaponSwap;
         public InputAction @HeavyWeaponSwap => m_Wrapper.m_Player_HeavyWeaponSwap;
         public InputAction @CameraFirstPerson => m_Wrapper.m_Player_CameraFirstPerson;
+        public InputAction @Vault => m_Wrapper.m_Player_Vault;
         public InputActionMap Get() { return m_Wrapper.m_Player; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -419,6 +442,9 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
             @CameraFirstPerson.started += instance.OnCameraFirstPerson;
             @CameraFirstPerson.performed += instance.OnCameraFirstPerson;
             @CameraFirstPerson.canceled += instance.OnCameraFirstPerson;
+            @Vault.started += instance.OnVault;
+            @Vault.performed += instance.OnVault;
+            @Vault.canceled += instance.OnVault;
         }
 
         private void UnregisterCallbacks(IPlayerActions instance)
@@ -453,6 +479,9 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
             @CameraFirstPerson.started -= instance.OnCameraFirstPerson;
             @CameraFirstPerson.performed -= instance.OnCameraFirstPerson;
             @CameraFirstPerson.canceled -= instance.OnCameraFirstPerson;
+            @Vault.started -= instance.OnVault;
+            @Vault.performed -= instance.OnVault;
+            @Vault.canceled -= instance.OnVault;
         }
 
         public void RemoveCallbacks(IPlayerActions instance)
@@ -482,5 +511,6 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         void OnSecondaryWeaponSwap(InputAction.CallbackContext context);
         void OnHeavyWeaponSwap(InputAction.CallbackContext context);
         void OnCameraFirstPerson(InputAction.CallbackContext context);
+        void OnVault(InputAction.CallbackContext context);
     }
 }

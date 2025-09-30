@@ -8,6 +8,8 @@ using System.Collections;
 using Unity.Mathematics;
 using Unity.VisualScripting;
 using UnityGLTF.Interactivity.VisualScripting.Export;
+using UnityEditor.Rendering.LookDev;
+using UnityEditor;
 
 
 
@@ -33,70 +35,80 @@ public class Player : MonoBehaviour
     public static Player instance;
 
 
-        [Header("Player's Limb")]
-        public GameObject ArmR;
-        public GameObject armRConstraint;
-        public GameObject ArmL;
-        public GameObject armLConstraint;
+    [Header("Player's Limb")]
+    public GameObject ArmR;
+    public GameObject armRConstraint;
+    public GameObject ArmL;
+    public GameObject armLConstraint;
+    public float ViewAngle;
 
-        [Space(10)]
-        [Header("Player Walk")]
-        [SerializeField] private Vector2 walkValue;
-        public float moves;
-        [SerializeField] private bool isMoving;
-        [SerializeField] private float walkSpeed = 5f;
-        [SerializeField] private float runningSpeed = 8f;
-        [SerializeField] private float speedValue;
-
-    
-
-        [Header("Weapon Related")]
-        private int IndexWeaponList = 0;
-        public bool ArmedPrimary ;
-        public bool ArmedSecondary ;
-        public bool ArmedHeavy ;
-        public bool EquipPrimary ;
-        public bool EquipSecondary ;
-        public bool EquipHeavy ;
-        [SerializeField]private Vector3 BackupPos;
-        [SerializeField]private Quaternion BackupRot;
-        [SerializeField] private Weapon Primary;
-        [SerializeField]private Weapon Secondary;
-        [SerializeField]private Weapon Heavy;
-
-
-    
-        [Header("Player's Control")]
-        public CharacterController controller;
-        [SerializeField]private PlayerInput _control;
+    [Space(10)]
+    [Header("Player Walk")]
+    [SerializeField] private Vector2 walkValue;
+    public float moves;
+    [SerializeField] private bool isMoving;
+    [SerializeField] private float walkSpeed = 5f;
+    [SerializeField] private float runningSpeed = 8f;
+    [SerializeField] private float speedValue;
+    public bool Spacebar;
 
 
 
-        [Header("Camera")]
-        public Camera cam;
-        public float accel;
-        public float deaccel;
-        public bool DeacellBool;
+
+    [Header("Weapon Related")]
+    private int IndexWeaponList = 0;
+    public bool ArmedPrimary;
+    public bool ArmedSecondary;
+    public bool ArmedHeavy;
+    public bool EquipPrimary;
+    public bool EquipSecondary;
+    public bool EquipHeavy;
+    [SerializeField] private Vector3 BackupPos;
+    [SerializeField] private Quaternion BackupRot;
+    [SerializeField] private Weapon Primary;
+    [SerializeField] private Weapon Secondary;
+    [SerializeField] private Weapon Heavy;
 
 
 
-        [Header("Mouse Related")]
-        public Vector2 Mval;
-        [SerializeField]private float RotationSpeed;
-        [SerializeField]private float ThresholdXMval;
-        [SerializeField]private float ThresholdYMval;
-        [SerializeField]private float TempX ;
-        [SerializeField]private float TempY ;
-        [SerializeField]private float Smooth;
-        [SerializeField]private float TempXPitch ;
-        [SerializeField]private float TempYPitch ;
-            
-        
-    
-    
-    
-    
-    
+    [Header("Player's Control")]
+    public CharacterController controller;
+    [SerializeField] private PlayerInput _control;
+
+
+
+    [Header("Camera")]
+    public Camera cam;
+    public float accel;
+    public float deaccel;
+    public bool DeacellBool;
+
+
+
+    [Header("Mouse Related")]
+    public Vector2 Mval;
+    [SerializeField] private float RotationSpeed;
+    [SerializeField] private float ThresholdXMval;
+    [SerializeField] private float ThresholdYMval;
+    [SerializeField] private float TempX;
+    [SerializeField] private float TempY;
+    [SerializeField] private float Smooth;
+    [SerializeField] private float TempXPitch;
+    [SerializeField] private float TempYPitch;
+
+
+    [Header("DotProduct")]
+    private bool Seen;
+    public Vector3 Distance;
+    public float GizmosLength;
+
+    [Header("Vault Related")]
+    public bool canVault;
+    [SerializeField] private float MaximumVaultDist;
+
+
+
+
 
     //---------------------
 
@@ -112,6 +124,10 @@ public class Player : MonoBehaviour
            DeacellBool = false;
            Mval = ctx.ReadValue<Vector2>();
        };
+        _control.Player.Vault.performed += ctx =>
+        {
+            Spacebar = Spacebar == true ? false : true;
+        };
         _control.Player.CameraFirstPerson.canceled += ctx =>  //For cam Deaccel
        {
            DeacellBool = true;
@@ -134,7 +150,7 @@ public class Player : MonoBehaviour
 
         _control.Player.Shooting.performed += ctx =>
             {
-                 Debug.Log("fire");
+                Debug.Log("fire");
                 Shoot.instance.Shooting();
             };
         _control.Player.Shooting.canceled += ctx =>
@@ -174,7 +190,7 @@ public class Player : MonoBehaviour
         disableState(WeaponState.AimDownSight);
 
     }
-    
+
 
     private void OnEnable()
     {
@@ -184,7 +200,7 @@ public class Player : MonoBehaviour
     {
         _control.Disable();
     }
-    
+
 
     private void Start()
     {
@@ -212,7 +228,7 @@ public class Player : MonoBehaviour
                 Primary = Inventory.Select(obj => obj.GetComponent<Weapon>()).FirstOrDefault(w => w.index == 0); Primary.transform.parent.gameObject.SetActive(false);
                 Secondary = Inventory.Select(obj => obj.GetComponent<Weapon>()).FirstOrDefault(w => w.index == 1); Secondary.transform.parent.gameObject.SetActive(false);
                 Heavy = Inventory.Select(obj => obj.GetComponent<Weapon>()).FirstOrDefault(w => w.index == 2); Heavy.transform.parent.gameObject.SetActive(false);
-                ArmedPrimary=true;
+                ArmedPrimary = true;
                 ArmedSecondary = true;
                 ArmedHeavy = true;
 
@@ -223,24 +239,27 @@ public class Player : MonoBehaviour
     }
     private void Update()
     {
-    
+        if (canVault == true && Spacebar == true)
+        {
+            Vaulting();
+        }
 
         if (DeacellBool == true) // to set sensivity to 0 if mouseinput not detected
-        {
-            CameraPov.instance.Xsensivity = 0;
-            CameraPov.instance.Ysensivity = 0;
-            PitchLooking.instance.Xsensivity = 0;
-            PitchLooking.instance.Ysensivity = 0;
+            {
+                CameraPov.instance.Xsensivity = 0;
+                CameraPov.instance.Ysensivity = 0;
+                PitchLooking.instance.Xsensivity = 0;
+                PitchLooking.instance.Ysensivity = 0;
 
-        }
-        else
-        {
-            CameraPov.instance.Xsensivity = TempX;
-            CameraPov.instance.Ysensivity = TempY;
-            PitchLooking.instance.Xsensivity = TempXPitch;
-            PitchLooking.instance.Ysensivity = TempYPitch;
-        }
-        
+            }
+            else
+            {
+                CameraPov.instance.Xsensivity = TempX;
+                CameraPov.instance.Ysensivity = TempY;
+                PitchLooking.instance.Xsensivity = TempXPitch;
+                PitchLooking.instance.Ysensivity = TempYPitch;
+            }
+
         speedValue = (currentState & WeaponState.Running) != 0 ? runningSpeed : walkSpeed;//to check if the player is walking or running, if running then speed = running
     }
 
@@ -266,15 +285,15 @@ public class Player : MonoBehaviour
     }
     private void ActivateWeapon(List<GameObject> WeaponList)//"Switch" weapon, if it equip and the player press 1,2 or 3
     {
-        WeaponList[0].transform.parent.gameObject.SetActive(ArmedPrimary&&EquipPrimary);
-        WeaponList[1].transform.parent.gameObject.SetActive(ArmedSecondary&&EquipSecondary);
-        WeaponList[2].transform.parent.gameObject.SetActive(ArmedHeavy&&EquipHeavy);
+        WeaponList[0].transform.parent.gameObject.SetActive(ArmedPrimary && EquipPrimary);
+        WeaponList[1].transform.parent.gameObject.SetActive(ArmedSecondary && EquipSecondary);
+        WeaponList[2].transform.parent.gameObject.SetActive(ArmedHeavy && EquipHeavy);
     }
     private bool ArmingWeapon(List<GameObject> WeaponList) //detect if the player equipped with weapon in their loadout and also affect the weapon pos rot
     {
-        ArmedPrimary=WeaponList[0]!=null?true:false;
-        ArmedSecondary = WeaponList[1]!=null?true:false;
-        ArmedHeavy = WeaponList[2]!=null?true:false;
+        ArmedPrimary = WeaponList[0] != null ? true : false;
+        ArmedSecondary = WeaponList[1] != null ? true : false;
+        ArmedHeavy = WeaponList[2] != null ? true : false;
         if (WeaponList != null)
         {
 
@@ -285,7 +304,7 @@ public class Player : MonoBehaviour
                 if (temp)
                 {
                     Weapon.transform.localPosition += BackupPos;
-                    Weapon.transform.localRotation =BackupRot;
+                    Weapon.transform.localRotation = BackupRot;
                 }
                 else
                 {
@@ -294,38 +313,68 @@ public class Player : MonoBehaviour
             }
         }
         return true;
-       
+
     }
     IEnumerator PlayerBehaviourController()
     {
-       
+
         while (true)
         {
-             ArmingWeapon(Inventory);
+            ArmingWeapon(Inventory);
             if (Helperutilities.CheckAvailableElementList(Inventory))
             {
 
                 ActivateWeapon(Inventory);
-               
+
             }
-            
+
             MovementHandler();
             yield return null;
         }
-        
-    }
-    private void MovementHandler()
-    {
-       
-        moves += (isMoving==true?accel:-deaccel)*Time.deltaTime;
-        moves =  Mathf.Clamp01(moves);
-        
-        UnityEngine.Vector3 move = new UnityEngine.Vector3(walkValue.x, 0, walkValue.y);
-         UnityEngine.Vector3 local = transform.TransformDirection(move);
-         Vector3 velocity = local*(moves * speedValue);
-         Debug.LogError(velocity);
-        controller.Move(velocity*Time.deltaTime);
+
     }
 
+    private void OnControllerColliderHit(ControllerColliderHit hit)//continous check
+     {
+        VaultHandler(hit.transform.gameObject);
+    }
+
+    private void MovementHandler()
+    {
+
+        moves += (isMoving == true ? accel : -deaccel) * Time.deltaTime;
+        moves = Mathf.Clamp01(moves);
+
+        UnityEngine.Vector3 move = new UnityEngine.Vector3(walkValue.x, 0, walkValue.y);
+        UnityEngine.Vector3 local = transform.TransformDirection(move);
+        Vector3 velocity = local * (moves * speedValue);
+        Debug.LogError(velocity);
+        controller.Move(velocity * Time.deltaTime);
+    }
+
+    private void VaultHandler(GameObject Other)
+    {
+        var front = Helperutilities.isInfront(this.gameObject, Other, 0.9f);
+        var Dist = Helperutilities.DistanceBetween(this.gameObject, Other);
+        if (Dist < MaximumVaultDist)
+        {
+            if (front)
+            {
+                canVault = true;
+            }
+        }
+        
+    }
+    private void Vaulting()
+    {
+        //play Anim
+    }
+    void OnDrawGizmos()// for drawing ray like infront of this char
+    {
+        Gizmos.color = Seen ? Color.red : Color.blue;
+        Gizmos.DrawRay(transform.position, transform.forward * GizmosLength);
+    }
    
+    
+
 }

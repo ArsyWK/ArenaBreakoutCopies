@@ -20,18 +20,19 @@ public class PitchLooking : MonoBehaviour
     public Vector3 PosOffset;
     public float AdsSpeed;
     Vector3 temp ;
+    public float fieldOfView;
 
     private void Awake()
     {
         cam = this.GetComponent<Camera>();
         if (instance == null) instance = this; else Destroy(instance);
-        
+
     }
 
     void Start()
     {
 
-            temp =  transform.localPosition;
+        temp =  transform.localPosition;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }   
@@ -60,13 +61,13 @@ public class PitchLooking : MonoBehaviour
         {
             ADsing = true;
             transform.localPosition = new Vector3(0.1179f, 0.6118f, 0.0039f);
-            transform.GetComponent<Camera>().fieldOfView = 30f;
+            transform.GetComponent<Camera>().fieldOfView = fieldOfView;
             Vector3.Lerp(transform.position,new Vector3(0.1179f, 0.6118f, 0.0039f),Time.deltaTime*AdsSpeed);
         }
         else
         {
             ADsing = false;
-            transform.GetComponent<Camera>().fieldOfView = 76f;
+            transform.GetComponent<Camera>().fieldOfView = 58.1f;
             transform.localPosition = temp;
             Vector3.Slerp(transform.position,temp,1);
         }

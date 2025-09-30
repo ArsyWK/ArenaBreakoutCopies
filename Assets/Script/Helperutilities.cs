@@ -13,12 +13,12 @@ public static class Helperutilities
         try
         {
             folder.transform.Cast<Transform>()
-            .Select(obj => obj!=null?
-            obj.transform.GetChild(0).gameObject:
+            .Select(obj => obj != null ?
+            obj.transform.GetChild(0).gameObject :
             throw new System.Exception("Error At" + MethodBase.GetCurrentMethod().Name))
             .ToList()
-            .ForEach(T=>inventory.Add(T));
-            
+            .ForEach(T => inventory.Add(T));
+
         }
         catch (SystemException T)
         {
@@ -26,12 +26,33 @@ public static class Helperutilities
             foreach (Transform item in folder.transform)
             {
                 inventory.Add(item.gameObject);
-            }   
-         }
+            }
+        }
     }
 
     public static bool CheckAvailableElementList(List<GameObject> list)
     {
         return list.Any(item => item != null);
+    }
+    public static float DistanceBetween(GameObject A, GameObject B)
+    {
+        return Vector3.Distance(A.transform.position, B.transform.position);
+    }
+    public static Vector3 getDirectionAtoB(GameObject A, GameObject B, bool AtoB)
+    {
+        var Dir = Vector3.zero;
+        if (AtoB) Dir = B.transform.position - A.transform.position;
+        else Dir = A.transform.position - B.transform.position;
+        return Dir;
+    }
+
+     public static float DotProduct(GameObject A,GameObject B)
+    {
+        return Vector3.Dot(A.transform.forward, B.transform.forward);
+    }
+
+    public static bool isInfront(GameObject A, GameObject B, float Threshold = 0.7f)
+    {
+        return Vector3.Dot(A.transform.forward.normalized, B.transform.forward.normalized) > Threshold;
     }
 }

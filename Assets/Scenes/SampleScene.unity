@@ -1833,12 +1833,14 @@ MonoBehaviour:
   armRConstraint: {fileID: 0}
   ArmL: {fileID: 0}
   armLConstraint: {fileID: 0}
+  ViewAngle: 0
   walkValue: {x: 0, y: 0}
   moves: 0
   isMoving: 0
   walkSpeed: 18
   runningSpeed: 28
   speedValue: 0
+  Spacebar: 0
   ArmedPrimary: 0
   ArmedSecondary: 0
   ArmedHeavy: 0
@@ -1864,6 +1866,10 @@ MonoBehaviour:
   Smooth: 4
   TempXPitch: 0
   TempYPitch: 0
+  Distance: {x: 0, y: 0, z: 0}
+  GizmosLength: 0
+  canVault: 0
+  MaximumVaultDist: 0
 --- !u!143 &441672897
 CharacterController:
   m_ObjectHideFlags: 0
@@ -2606,8 +2612,8 @@ MonoBehaviour:
   Mask:
     serializedVersion: 2
     m_Bits: 40
-  HipWeaponLocation: {fileID: 0}
-  HipCamLocation: {fileID: 0}
+  star: {x: 0, y: 0, z: 0}
+  End: 0
 --- !u!1 &631384133
 GameObject:
   m_ObjectHideFlags: 0
@@ -3674,7 +3680,7 @@ Camera:
     height: 1
   near clip plane: 0.01
   far clip plane: 1000
-  field of view: 76
+  field of view: 58.1
   orthographic: 0
   orthographic size: 5
   m_Depth: 0
@@ -3715,6 +3721,8 @@ MonoBehaviour:
   Threshold: 0
   Offset: {x: 0, y: 0, z: 0, w: 0}
   PosOffset: {x: 0, y: 0, z: 0}
+  AdsSpeed: 0
+  fieldOfView: 12
 --- !u!1 &826532624
 GameObject:
   m_ObjectHideFlags: 0
@@ -7460,7 +7468,7 @@ Transform:
   m_GameObject: {fileID: 1739609377}
   serializedVersion: 2
   m_LocalRotation: {x: -0.0077997325, y: -0.066705994, z: -0.03757679, w: 0.9970343}
-  m_LocalPosition: {x: 0.0482, y: 0.6355, z: 0.0153}
+  m_LocalPosition: {x: 0.048, y: 0.635, z: 0.092}
   m_LocalScale: {x: 0.1727792, y: 0.1727792, z: 0.1727792}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -7784,8 +7792,8 @@ MonoBehaviour:
   Mask:
     serializedVersion: 2
     m_Bits: 40
-  HipWeaponLocation: {fileID: 0}
-  HipCamLocation: {fileID: 0}
+  star: {x: 0, y: 0, z: 0}
+  End: 0
 --- !u!114 &1813508483
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8023,8 +8031,8 @@ MonoBehaviour:
   Mask:
     serializedVersion: 2
     m_Bits: 40
-  HipWeaponLocation: {fileID: 0}
-  HipCamLocation: {fileID: 0}
+  star: {x: 0, y: 0, z: 0}
+  End: 0
 --- !u!114 &1836193328
 MonoBehaviour:
   m_ObjectHideFlags: 0
