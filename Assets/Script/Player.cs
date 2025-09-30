@@ -29,6 +29,7 @@ public class Player : MonoBehaviour
     }
 
     public WeaponState currentState = WeaponState.Shooting | WeaponState.Reload | WeaponState.AimDownSight | WeaponState.Holster | WeaponState.Hip | WeaponState.Running;
+    //bitwise bool to achieve multiple state with less memory
     public static Player instance;
 
 
@@ -193,7 +194,7 @@ public class Player : MonoBehaviour
         TempXPitch = PitchLooking.instance.Xsensivity;
         Helperutilities.FolderToListGameobject(inventoryFolder, Inventory);
 
-        try
+        try //check if the weapon is available in Inventory arr
         {
             if (Helperutilities.CheckAvailableElementList(Inventory))
             {
@@ -217,14 +218,14 @@ public class Player : MonoBehaviour
 
             }
         }
-        StartCoroutine(PlayerBehaviourController());
+        StartCoroutine(PlayerBehaviourController()); //main behaviour
 
     }
     private void Update()
     {
     
 
-        if (DeacellBool == true)
+        if (DeacellBool == true) // to set sensivity to 0 if mouseinput not detected
         {
             CameraPov.instance.Xsensivity = 0;
             CameraPov.instance.Ysensivity = 0;
@@ -240,7 +241,7 @@ public class Player : MonoBehaviour
             PitchLooking.instance.Ysensivity = TempYPitch;
         }
         
-        speedValue = (currentState & WeaponState.Running) != 0 ? runningSpeed : walkSpeed;
+        speedValue = (currentState & WeaponState.Running) != 0 ? runningSpeed : walkSpeed;//to check if the player is walking or running, if running then speed = running
     }
 
 
@@ -263,13 +264,13 @@ public class Player : MonoBehaviour
     {
         return (currentState & flag) != 0;
     }
-    private void ActivateWeapon(List<GameObject> WeaponList)
+    private void ActivateWeapon(List<GameObject> WeaponList)//"Switch" weapon, if it equip and the player press 1,2 or 3
     {
         WeaponList[0].transform.parent.gameObject.SetActive(ArmedPrimary&&EquipPrimary);
         WeaponList[1].transform.parent.gameObject.SetActive(ArmedSecondary&&EquipSecondary);
         WeaponList[2].transform.parent.gameObject.SetActive(ArmedHeavy&&EquipHeavy);
     }
-    private bool ArmingWeapon(List<GameObject> WeaponList)
+    private bool ArmingWeapon(List<GameObject> WeaponList) //detect if the player equipped with weapon in their loadout and also affect the weapon pos rot
     {
         ArmedPrimary=WeaponList[0]!=null?true:false;
         ArmedSecondary = WeaponList[1]!=null?true:false;
