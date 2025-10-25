@@ -5,71 +5,104 @@ using System.Collections.Generic;
 using System.Data.Common;
 using System;
 using System.Text.RegularExpressions;
+using System.Linq;
 public class ControlPointNetwork : NetworkBehaviour
 {
-
-    Dictionary<ulong, ulong> PlayerList = new();
     public static ControlPointNetwork instance;
+    private ulong[] OnColliding;
+    int PIDindex;
+
+
+
+    ServerManager serverManager;
+    [SerializeField] private float EnemyCaptureProgress;
+    [SerializeField] private float FriendCaptureProgress;
+
 
     private void Awake()
     {
         if (instance != null) instance = this; else Destroy(instance);
-    }
-    int PIDindex;
-    List<ulong> PlayerID = new() { 1000UL, 900UL, 800UL,700UL,600UL,500UL,
-    400UL,300UL,200UL,100UL };
-    [SerializeField] private float CaptureProgress;
-    public override void OnNetworkSpawn()
-    {
-        NetworkManager.Singleton.OnClientConnectedCallback += OnPlayerJoin;
-        NetworkManager.Singleton.OnClientDisconnectCallback += OnPlayerOut;
+        serverManager = ServerManager.instance;
     }
 
+    public void AssignID(ulong id)
+    {
+        if (PIDindex < 0 || PIDindex > 9) return;
+        ServerManager.instance.PlayerList[id] = ServerManager.instance.PID[PIDindex];
+        PIDindex++;
+    }
     public List<ulong> getNID_PID()
     {
         List<ulong> ulongs = new();
-        foreach (var item in PlayerList)
+        foreach (var item in ServerManager.instance.PlayerList)
         {
             ulongs.Add(item.Value);
         }
         return ulongs;
     }
-    void OnPlayerOut(ulong id)
+
+    void CapturePointINC(float CP)
     {
-        PlayerList.Remove(id);
-    }
-    void OnPlayerJoin(ulong id)
-    {
-        if (PIDindex > 9 || PIDindex < 0) return;
-        PlayerList[id] = PlayerID[PIDindex];
-        PIDindex++;
+        if (CP == 100f) return;
+        if (CP < 100f || CP > 0)
+        {
+            CP += 10 * Time.deltaTime;
+        }
     }
 
     public void ShowPlayerList()
     {
-        foreach (var key in PlayerList)
+        foreach (var key in ServerManager.instance.PlayerList)
         {
             Debug.Log("Key" + key.Key + "And" + "Value" + key.Value);
         }
     }
+    [ServerRpc(RequireOwnership = false)]
+    public void onPlayerinsideAreaServerRpc(ulong PNID)
+    {
+
+    }
 
     private void OnCollisionEnter(Collision other)
     {
+
         var player = other.gameObject.GetComponent<Player>();
-        var NID = other.gameObject.GetComponent<NetworkObject>();
-        if (!player && !NID) return;
-        var Netcode = NID.NetworkObjectId;
-        foreach (var item in PlayerList)
+        var netObj = other.gameObject.GetComponent<NetworkObject>();
+
+
+        if (player == null || netObj == null) return;
+
+
+        ulong netId = netObj.NetworkObjectId;
+
+
+        if (ServerManager.instance.PlayerList.TryGetValue(netId, out ulong pid))
         {
-            if (Netcode == item.Key)
+            if (pid < 5)
             {
-                if (CaptureProgress == 100f) return;
-                if (CaptureProgress < 100f || CaptureProgress > 0)
-                {
-                    CaptureProgress += 10*Time.deltaTime;
-                }
+                CapturePointINC(EnemyCaptureProgress);
+            }
+            else if (pid >= 5 && pid < 10)
+            {
+                CapturePointINC(FriendCaptureProgress);
             }
         }
     }
+
+  
+//   foreach (var item in PlayerList)
+//                 {
+//                 if (Netcode == item.Key)
+//                 {
+//                     if (item.Value == PID[i])
+//                     {
+//                         if (i != 5)
+//                         {
+//                             CapturePointINC(EnemyCaptureProgress);
+//                         }    
+//                     }
+
+
+//                 }
   
 }

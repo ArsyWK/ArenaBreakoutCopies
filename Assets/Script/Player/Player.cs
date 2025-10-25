@@ -10,6 +10,7 @@ using Unity.VisualScripting;
 using UnityGLTF.Interactivity.VisualScripting.Export;
 using UnityEditor.Rendering.LookDev;
 using UnityEditor;
+using Unity.Netcode;
 
 
 
@@ -106,6 +107,9 @@ public class Player : MonoBehaviour
     public bool canVault;
     [SerializeField] private float MaximumVaultDist;
 
+    [Header("PlayerInfo")]
+    [SerializeField]private ulong PlayerNetworkID;
+
 
 
 
@@ -115,7 +119,7 @@ public class Player : MonoBehaviour
     private void Awake()
     {
         if (instance == null) instance = this; else Destroy(instance);
-
+        PlayerNetworkID = GetComponent<NetworkObject>().NetworkObjectId;
         controller = GetComponent<CharacterController>();
         _control = new PlayerInput();
 
@@ -374,7 +378,17 @@ public class Player : MonoBehaviour
         Gizmos.color = Seen ? Color.red : Color.blue;
         Gizmos.DrawRay(transform.position, transform.forward * GizmosLength);
     }
-   
-    
+
+    ulong GetPlayerNID()
+    {
+        return PlayerNetworkID;
+    }
+    void OnCollisionEnter(Collision collision)
+    {
+        var Area = collision.gameObject.GetComponent<ControlPointNetwork>();
+        var NID = GetPlayerNID();
+        Area.onPlayerinsideAreaServerRpc(NID);
+    }
+
 
 }
